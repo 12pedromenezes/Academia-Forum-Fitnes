@@ -1,0 +1,2508 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Academia Forum Fitness — Transforme seu corpo. Evolua sua mente. Equipamentos modernos, professores qualificados e ambiente premium em Salvador, Bahia.">
+<meta name="keywords" content="academia, fitness, musculação, Salvador, Bahia, Forum Fitness, personal trainer">
+<title>Forum Fitness — Academia Premium | Salvador, BA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;0,900;1,700&family=Barlow+Condensed:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #FFD600;
+    --yellow-glow: rgba(255,214,0,0.35);
+    --yellow-dim: #b89a00;
+    --black: #080808;
+    --dark: #0f0f0f;
+    --card: #141414;
+    --border: rgba(255,255,255,0.07);
+    --white: #f5f5f5;
+    --grey: #888;
+    --light-grey: #b0b0b0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--yellow); border-radius: 2px; }
+
+  /* ─── UTILITY ─── */
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 2px;
+    background: var(--yellow);
+    flex-shrink: 0;
+  }
+
+  h2.section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    margin-bottom: 1.2rem;
+  }
+
+  .section-subtitle {
+    font-size: 1.05rem;
+    color: var(--light-grey);
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 560px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--yellow);
+    color: #000;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.9rem 2rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.45s ease;
+  }
+  .btn-primary:hover::before { transform: translateX(100%); }
+  .btn-primary:hover {
+    background: #e6c000;
+    color: #000;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px var(--yellow-glow);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: transparent;
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.87rem 2rem;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s ease;
+  }
+  .btn-outline:hover {
+    border-color: var(--white);
+    background: rgba(255,255,255,0.06);
+    transform: translateY(-2px);
+  }
+
+  /* ─── NAVBAR ─── */
+  #navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 1.2rem 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.35s ease;
+  }
+  #navbar.scrolled {
+    background: rgba(8,8,8,0.94);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 0.9rem 5%;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .nav-logo span { color: var(--yellow); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--white);
+    transition: all 0.3s ease;
+    transform-origin: center;
+  }
+  .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(8,8,8,0.98);
+    z-index: 999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--yellow); }
+
+  /* ─── HERO ─── */
+  #hero {
+    position: relative;
+    height: 100svh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 40%, rgba(255,214,0,0.06) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 80% at 20% 80%, rgba(255,214,0,0.04) 0%, transparent 60%),
+                linear-gradient(160deg, #0a0a0a 0%, #111 50%, #0a0a0a 100%);
+  }
+  @keyframes heroZoom {
+    from { transform: scale(1.05); }
+    to   { transform: scale(1.0); }
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      rgba(8,8,8,0.92) 0%,
+      rgba(8,8,8,0.72) 50%,
+      rgba(8,8,8,0.35) 100%
+    );
+  }
+
+  .hero-overlay-bottom {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 200px;
+    background: linear-gradient(to top, var(--black), transparent);
+  }
+
+  .hero-red-line {
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, var(--yellow), transparent);
+    opacity: 0.7;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 1.4rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.3s ease forwards;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 2px;
+    background: var(--yellow);
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.8rem, 8vw, 7.5rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    margin-bottom: 1.6rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.5s ease forwards;
+  }
+  .hero-title .accent { color: var(--yellow); }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-weight: 300;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    max-width: 500px;
+    margin-bottom: 2.4rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.7s ease forwards;
+  }
+
+  .hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.9s ease forwards;
+  }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 4rem;
+    right: 5%;
+    display: flex;
+    gap: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 1.1s ease forwards;
+  }
+  .stat-item { text-align: right; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    line-height: 1;
+    color: var(--white);
+    letter-spacing: 0.03em;
+  }
+  .stat-num span { color: var(--yellow); }
+  .stat-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-top: 0.2rem;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeIn 1s 1.5s ease forwards;
+  }
+  .scroll-indicator span {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--yellow), transparent);
+    animation: scrollPulse 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ─── REVEAL ANIMATIONS ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* ─── BENEFITS ─── */
+  #beneficios {
+    padding: 8rem 5%;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .benefits-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .benefit-card {
+    background: var(--dark);
+    padding: 2.5rem 2rem;
+    transition: background 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .benefit-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--yellow);
+    transition: width 0.4s ease;
+  }
+  .benefit-card:hover { background: #1a1a1a; }
+  .benefit-card:hover::after { width: 100%; }
+
+  .benefit-icon {
+    width: 52px;
+    height: 52px;
+    background: rgba(255,214,0,0.1);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.4rem;
+    transition: background 0.3s ease;
+  }
+  .benefit-card:hover .benefit-icon { background: rgba(255,214,0,0.2); }
+
+  .benefit-icon svg { width: 24px; height: 24px; color: var(--yellow); }
+
+  .benefit-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 0.7rem;
+  }
+
+  .benefit-card p {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--light-grey);
+    line-height: 1.65;
+  }
+
+  /* ─── PLANOS ─── */
+  #planos {
+    padding: 8rem 5%;
+    background: linear-gradient(180deg, var(--black) 0%, var(--dark) 50%, var(--black) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  #planos::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255,214,0,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .planos-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .planos-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  .planos-header .section-label { justify-content: center; }
+  .planos-header .section-label::before { display: none; }
+  .planos-header .section-subtitle { margin: 0 auto; text-align: center; }
+
+  .planos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .plano-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 2.4rem;
+    position: relative;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .plano-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255,214,0,0.3);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+
+  .plano-card.featured {
+    background: linear-gradient(145deg, #111000, #111000);
+    border-color: var(--yellow);
+    transform: scale(1.04);
+    box-shadow: 0 0 60px rgba(255,214,0,0.2);
+  }
+  .plano-card.featured:hover {
+    transform: scale(1.04) translateY(-6px);
+    box-shadow: 0 24px 80px rgba(255,214,0,0.3);
+  }
+
+  .featured-badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--yellow);
+    color: #000;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 1.2rem;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .plano-period {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 1rem;
+  }
+
+  .plano-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    margin-bottom: 1.2rem;
+  }
+
+  .plano-price {
+    margin-bottom: 1.8rem;
+  }
+  .plano-price .currency {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--grey);
+    vertical-align: top;
+    margin-top: 0.3rem;
+    display: inline-block;
+  }
+  .plano-price .amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.6rem;
+    line-height: 1;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+  .plano-price .period {
+    font-size: 0.82rem;
+    font-weight: 300;
+    color: var(--grey);
+    margin-left: 0.3rem;
+  }
+
+  .plano-divider {
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 1.5rem;
+  }
+
+  .plano-features {
+    list-style: none;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  .plano-features li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--light-grey);
+  }
+  .plano-features li::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFD600' stroke-width='2.5'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E") center/contain no-repeat;
+    flex-shrink: 0;
+  }
+
+  .plano-card .btn-primary,
+  .plano-card .btn-outline {
+    width: 100%;
+    justify-content: center;
+    padding: 0.9rem 1rem;
+  }
+
+  /* ─── TRANSFORMAÇÕES ─── */
+  #transformacoes {
+    padding: 8rem 5%;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .transform-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+    margin-bottom: 4rem;
+  }
+
+  .transform-slider-wrap {
+    position: relative;
+  }
+
+  .transform-slider {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .transform-card {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    transition: transform 0.3s ease;
+  }
+  .transform-card:hover { transform: scale(1.02); }
+
+  .transform-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+    transition: opacity 0.3s ease;
+  }
+  .transform-card:hover img { opacity: 1; }
+
+  .transform-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 50%);
+  }
+
+  .transform-info {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 1.5rem;
+  }
+  .transform-result {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--yellow);
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+  .transform-name {
+    font-size: 0.82rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    margin-top: 0.3rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ─── SOBRE ─── */
+  #sobre {
+    padding: 8rem 5%;
+    background: linear-gradient(180deg, var(--black), var(--dark), var(--black));
+    position: relative;
+    overflow: hidden;
+  }
+  #sobre::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(255,214,0,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .sobre-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .sobre-images {
+    position: relative;
+    height: 580px;
+  }
+  .sobre-img-main {
+    position: absolute;
+    top: 0; left: 0;
+    width: 75%;
+    height: 80%;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+  }
+  .sobre-img-main img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.9;
+  }
+  .sobre-img-small {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 48%;
+    height: 52%;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+    z-index: 2;
+  }
+  .sobre-img-small img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.9;
+  }
+  .sobre-tag {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--yellow);
+    color: #000;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    padding: 0.7rem 1.4rem;
+    border-radius: 4px;
+    z-index: 3;
+    white-space: nowrap;
+    box-shadow: 0 8px 30px var(--yellow-glow);
+  }
+
+  .sobre-content .section-subtitle { max-width: 100%; }
+
+  .sobre-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+  .metric-box {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    padding: 1.4rem;
+    transition: border-color 0.3s ease;
+  }
+  .metric-box:hover { border-color: rgba(255,214,0,0.3); }
+  .metric-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    color: var(--white);
+    line-height: 1;
+    letter-spacing: 0.03em;
+  }
+  .metric-num span { color: var(--yellow); }
+  .metric-desc {
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: var(--grey);
+    margin-top: 0.3rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ─── DEPOIMENTOS ─── */
+  #depoimentos {
+    padding: 8rem 5%;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .depo-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  .depo-header .section-label { justify-content: center; }
+  .depo-header .section-label::before { display: none; }
+  .depo-header .section-subtitle { margin: 0 auto; text-align: center; }
+
+  .depo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .depo-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 2rem;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+  .depo-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255,214,0,0.25);
+  }
+
+  .depo-stars {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 1.2rem;
+  }
+  .depo-stars span { color: #FFD700; font-size: 0.9rem; }
+
+  .depo-text {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--light-grey);
+    line-height: 1.72;
+    font-style: italic;
+    margin-bottom: 1.6rem;
+  }
+
+  .depo-author {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .depo-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    background: var(--dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .depo-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .depo-avatar-initials {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--yellow);
+  }
+  .depo-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .depo-meta {
+    font-size: 0.78rem;
+    font-weight: 300;
+    color: var(--grey);
+    margin-top: 0.15rem;
+  }
+  .depo-google {
+    margin-left: auto;
+    font-size: 1.2rem;
+    color: var(--grey);
+    opacity: 0.5;
+  }
+
+  /* ─── GALERIA ─── */
+  #galeria {
+    padding: 8rem 5%;
+    background: var(--dark);
+    position: relative;
+  }
+
+  .galeria-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .galeria-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 220px);
+    gap: 6px;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .galeria-item {
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+  .galeria-item.large {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .galeria-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease, filter 0.3s ease;
+    filter: brightness(0.8) saturate(0.9);
+  }
+  .galeria-item:hover img {
+    transform: scale(1.06);
+    filter: brightness(1) saturate(1.1);
+  }
+  .galeria-item-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(255,214,0,0.15));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .galeria-item:hover .galeria-item-overlay { opacity: 1; }
+
+  /* ─── CTA FINAL ─── */
+  #cta-final {
+    padding: 10rem 5%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(255,214,0,0.07) 0%, transparent 70%);
+    animation: ctaPulse 6s ease-in-out infinite;
+  }
+  @keyframes ctaPulse {
+    0%,100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.04); }
+  }
+
+  .cta-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--black) 0%, rgba(8,8,8,0.85) 50%, var(--black) 100%);
+  }
+
+  .cta-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .cta-inner .section-label { justify-content: center; }
+  .cta-inner .section-label::before { display: none; }
+
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-sub {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--light-grey);
+    line-height: 1.7;
+    margin-bottom: 2.8rem;
+  }
+
+  .cta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .cta-red-line {
+    width: 60px;
+    height: 3px;
+    background: var(--yellow);
+    margin: 0 auto 2rem;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    padding: 5rem 5% 2.5rem;
+  }
+
+  .footer-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 4rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .footer-brand .nav-logo { font-size: 1.8rem; margin-bottom: 1rem; display: flex; }
+  .footer-brand p {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: var(--grey);
+    line-height: 1.7;
+    max-width: 280px;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-socials {
+    display: flex;
+    gap: 0.8rem;
+  }
+  .social-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--grey);
+    text-decoration: none;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+  }
+  .social-btn:hover {
+    border-color: var(--yellow);
+    color: var(--yellow);
+    background: rgba(255,214,0,0.08);
+  }
+
+  .footer-col h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 1.2rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li {
+    margin-bottom: 0.6rem;
+  }
+  .footer-col ul li a {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: var(--grey);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--white); }
+
+  .footer-col address {
+    font-style: normal;
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: var(--grey);
+    line-height: 1.7;
+  }
+  .footer-col address strong {
+    font-weight: 600;
+    color: var(--light-grey);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .footer-col address a {
+    color: var(--yellow);
+    text-decoration: none;
+    display: block;
+    margin-top: 0.5rem;
+    transition: color 0.2s;
+  }
+  .footer-col address a:hover { color: #ffe033; }
+
+  .horario-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem 1rem;
+    margin-top: 0.5rem;
+  }
+  .horario-item {
+    font-size: 0.82rem;
+    color: var(--grey);
+    font-weight: 300;
+  }
+  .horario-item span {
+    display: block;
+    font-size: 0.73rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #555;
+    font-weight: 400;
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-bottom p {
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: #444;
+  }
+  .footer-bottom p span { color: var(--grey); }
+
+  /* ─── MAP PLACEHOLDER ─── */
+  .map-wrapper {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+    margin-top: 2rem;
+    max-width: 1300px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 200px;
+    background: #1a1a1a;
+    position: relative;
+  }
+  .map-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    filter: invert(90%) hue-rotate(180deg);
+    opacity: 0.7;
+  }
+  .map-wrapper .map-overlay-txt {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(8,8,8,0.9), transparent);
+    padding: 1rem 1.5rem 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.05em;
+  }
+  .map-dot {
+    width: 8px; height: 8px;
+    background: var(--yellow);
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 3px rgba(255,214,0,0.25);
+    animation: mapPulse 2s ease infinite;
+  }
+  @keyframes mapPulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(255,214,0,0.25); }
+    50% { box-shadow: 0 0 0 6px rgba(255,214,0,0.1); }
+  }
+
+  /* ─── WHATSAPP FLOAT ─── */
+  #wpp-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.6rem;
+  }
+
+  .wpp-tooltip {
+    background: var(--dark);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--white);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(10px);
+    transition: all 0.25s ease;
+    pointer-events: none;
+  }
+  #wpp-float:hover .wpp-tooltip {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .wpp-btn {
+    width: 58px;
+    height: 58px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 8px 30px rgba(37,211,102,0.35);
+    transition: all 0.25s ease;
+    animation: wppPulse 3s ease-in-out infinite;
+  }
+  .wpp-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 12px 40px rgba(37,211,102,0.5);
+  }
+  @keyframes wppPulse {
+    0%, 100% { box-shadow: 0 8px 30px rgba(37,211,102,0.35); }
+    50% { box-shadow: 0 8px 50px rgba(37,211,102,0.55), 0 0 0 10px rgba(37,211,102,0.08); }
+  }
+  .wpp-btn svg { width: 28px; height: 28px; fill: #fff; }
+
+  /* ─── SEPARADOR ─── */
+  .section-divider {
+    max-width: 1300px;
+    margin: 0 auto;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1100px) {
+    .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    .galeria-grid { grid-template-rows: repeat(2, 180px); }
+  }
+
+  @media (max-width: 900px) {
+    .nav-links, .nav-cta .btn-primary { display: none; }
+    .hamburger { display: flex; }
+    .planos-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+    .plano-card.featured { transform: none; }
+    .plano-card.featured:hover { transform: translateY(-6px); }
+    .sobre-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .sobre-images { height: 320px; }
+    .sobre-tag { display: none; }
+    .transform-header { grid-template-columns: 1fr; gap: 2rem; }
+    .depo-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+    .galeria-grid {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: auto;
+    }
+    .galeria-item.large { grid-column: span 2; grid-row: span 1; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .transform-slider { grid-template-columns: repeat(2, 1fr); }
+    .transform-card:last-child { display: none; }
+    .hero-stats { bottom: 5rem; flex-wrap: wrap; gap: 1.5rem; }
+  }
+
+  @media (max-width: 640px) {
+    .benefits-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .galeria-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 140px 140px 140px;
+    }
+    .galeria-item.large { grid-column: span 2; }
+    .hero-stats { display: none; }
+    .transform-slider { grid-template-columns: 1fr; }
+    .transform-card:last-child { display: block; }
+    .sobre-images { height: 250px; }
+    .sobre-img-small { display: none; }
+    .sobre-metrics { grid-template-columns: 1fr 1fr; }
+    #wpp-float { bottom: 1.2rem; right: 1.2rem; }
+    .wpp-btn { width: 50px; height: 50px; }
+  }
+
+  /* ─── HERO CANVAS ─── */
+  #heroCanvas { pointer-events: none; }
+
+  /* ─── TRANSFORM VISUAL ─── */
+  .transform-visual {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #0e0e0e 0%, #161616 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .tv-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,214,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,214,0,0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .tv-glow {
+    position: absolute;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    animation: tvGlow 3s ease-in-out infinite;
+  }
+  @keyframes tvGlow {
+    0%,100% { transform: translate(-50%,-50%) scale(1); opacity: 0.6; }
+    50% { transform: translate(-50%,-50%) scale(1.3); opacity: 1; }
+  }
+  .tv-icon {
+    position: relative;
+    z-index: 2;
+    width: 56px; height: 56px;
+    margin-bottom: 1rem;
+    opacity: 0.9;
+  }
+  .tv-label {
+    position: relative;
+    z-index: 2;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.5);
+  }
+  .tv-lines {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .tv-line {
+    position: absolute;
+    left: -100%;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,214,0,0.25), transparent);
+    animation: tvScan 4s linear infinite;
+  }
+  .tv-line:nth-child(1) { top: 25%; }
+  .tv-line:nth-child(2) { top: 55%; animation-duration: 5s; }
+  .tv-line:nth-child(3) { top: 80%; animation-duration: 3.5s; }
+  @keyframes tvScan {
+    0% { left: -100%; }
+    100% { left: 100%; }
+  }
+
+  /* ─── SOBRE VISUAL ─── */
+  .sobre-visual-main {
+    position: absolute;
+    top: 0; left: 0;
+    width: 75%;
+    height: 80%;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+    background: linear-gradient(145deg, #0e0e0e, #181818);
+  }
+  .sobre-visual-main canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+  }
+  .sv-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    padding: 2rem;
+    text-align: center;
+  }
+  .sv-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    color: var(--yellow);
+    border: 1px solid rgba(255,214,0,0.3);
+    padding: 0.3rem 0.9rem;
+    border-radius: 20px;
+    margin-bottom: 1.2rem;
+  }
+  .sv-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    line-height: 0.9;
+    letter-spacing: 0.05em;
+    color: rgba(255,255,255,0.9);
+  }
+  .sv-big span { color: var(--yellow); }
+  .sv-tagline {
+    font-size: 0.72rem;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-top: 1rem;
+  }
+  .sobre-visual-small {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 48%;
+    height: 52%;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1.5px solid rgba(255,214,0,0.2);
+    z-index: 2;
+    background: linear-gradient(145deg, #111, #1a1a00);
+  }
+  .sv-small-inner {
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+  .sv-stat { text-align: center; }
+  .sv-stat-n {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    color: var(--white);
+    line-height: 1;
+  }
+  .sv-stat-n span { color: var(--yellow); font-size: 1.4rem; }
+  .sv-stat-l {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-top: 0.2rem;
+  }
+  .sv-divider {
+    width: 40px;
+    height: 1px;
+    background: rgba(255,214,0,0.25);
+  }
+
+  /* ─── GALLERY VISUALS ─── */
+  .gal-visual {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #0e0e0e, #161616);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s ease;
+  }
+  .galeria-item:hover .gal-visual {
+    background: linear-gradient(135deg, #111100, #1a1a00);
+  }
+  .gv-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,214,0,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,214,0,0.03) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .gv-glow {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(255,214,0,0.08) 0%, transparent 70%);
+    transition: opacity 0.3s ease;
+    animation: gvPulse 4s ease-in-out infinite;
+  }
+  @keyframes gvPulse {
+    0%,100% { opacity: 0.5; transform: translate(-50%,-50%) scale(1); }
+    50% { opacity: 1; transform: translate(-50%,-50%) scale(1.15); }
+  }
+  .gv-icon-wrap {
+    position: relative;
+    z-index: 2;
+    width: 64px; height: 64px;
+    background: rgba(255,214,0,0.08);
+    border: 1px solid rgba(255,214,0,0.2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+  }
+  .galeria-item:hover .gv-icon-wrap {
+    background: rgba(255,214,0,0.15);
+    border-color: rgba(255,214,0,0.5);
+    transform: scale(1.1);
+  }
+  .gv-icon-wrap svg { width: 28px; height: 28px; }
+  .gv-label {
+    position: relative;
+    z-index: 2;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.15em;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+  .gv-sub {
+    position: relative;
+    z-index: 2;
+    font-size: 0.7rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+  .gv-main .gv-label { font-size: 2rem; }
+  .gv-bars {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 4px;
+    align-items: flex-end;
+    height: 32px;
+    z-index: 2;
+  }
+  .gv-bars span {
+    display: block;
+    width: 5px;
+    background: rgba(255,214,0,0.4);
+    border-radius: 3px 3px 0 0;
+    animation: gvBar 1.8s ease-in-out infinite;
+  }
+  .gv-bars span:nth-child(1) { height: 60%; animation-delay: 0s; }
+  .gv-bars span:nth-child(2) { height: 100%; animation-delay: 0.15s; }
+  .gv-bars span:nth-child(3) { height: 45%; animation-delay: 0.3s; }
+  .gv-bars span:nth-child(4) { height: 80%; animation-delay: 0.45s; }
+  .gv-bars span:nth-child(5) { height: 55%; animation-delay: 0.6s; }
+  @keyframes gvBar {
+    0%,100% { transform: scaleY(1); opacity: 0.4; }
+    50% { transform: scaleY(1.3); opacity: 1; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">FORUM<span>.</span>FITNESS</a>
+  <ul class="nav-links">
+    <li><a href="#beneficios">Estrutura</a></li>
+    <li><a href="#planos">Planos</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="https://wa.me/5571993780763?text=Olá!%20Vim%20pelo%20site%20e%20quero%20me%20matricular%20na%20Forum%20Fitness!" target="_blank" class="btn-primary" style="font-size:0.82rem; padding:0.65rem 1.4rem;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.119 1.528 5.845L.057 23.887a.749.749 0 001.01.891l5.943-2.008A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.6a9.597 9.597 0 01-4.905-1.348l-.351-.208-3.632 1.228 1.14-3.509-.229-.36A9.57 9.57 0 012.4 12C2.4 6.698 6.698 2.4 12 2.4S21.6 6.698 21.6 12 17.302 21.6 12 21.6z"/></svg>
+      WhatsApp
+    </a>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#beneficios" onclick="toggleMenu()">Estrutura</a>
+  <a href="#planos" onclick="toggleMenu()">Planos</a>
+  <a href="#sobre" onclick="toggleMenu()">Sobre</a>
+  <a href="#depoimentos" onclick="toggleMenu()">Depoimentos</a>
+  <a href="#galeria" onclick="toggleMenu()">Galeria</a>
+  <a href="https://wa.me/5571993780763" target="_blank" style="color:var(--yellow);">Matricular Agora</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="heroCanvas" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-overlay-bottom"></div>
+  <div class="hero-red-line"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Academia Premium · Salvador, Bahia</div>
+    <h1 class="hero-title">
+      Transforme<br>
+      seu corpo.<br>
+      <span class="accent">Evolua</span> sua<br>
+      mente.
+    </h1>
+    <p class="hero-sub">
+      Equipamentos de alta performance, profissionais certificados e um ambiente criado para extrair o seu máximo a cada treino.
+    </p>
+    <div class="hero-buttons">
+      <a href="#planos" class="btn-primary">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        Começar Agora
+      </a>
+      <a href="https://wa.me/5571993780763?text=Olá!%20Quero%20saber%20mais%20sobre%20a%20Forum%20Fitness!" target="_blank" class="btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.119 1.528 5.845L.057 23.887a.749.749 0 001.01.891l5.943-2.008A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.6a9.597 9.597 0 01-4.905-1.348l-.351-.208-3.632 1.228 1.14-3.509-.229-.36A9.57 9.57 0 012.4 12C2.4 6.698 6.698 2.4 12 2.4S21.6 6.698 21.6 12 17.302 21.6 12 21.6z"/></svg>
+        Falar no WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">+<span>2.500</span></div>
+      <div class="stat-label">Alunos Ativos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span>12</span></div>
+      <div class="stat-label">Anos de Mercado</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span>98</span>%</div>
+      <div class="stat-label">Satisfação</div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section id="beneficios">
+  <div class="benefits-header">
+    <div>
+      <div class="section-label reveal">Nossa Estrutura</div>
+      <h2 class="section-title reveal">Tudo que você<br>precisa para<br>evoluir.</h2>
+    </div>
+    <p class="section-subtitle reveal" style="max-width:380px; text-align:right;">
+      Um espaço completo pensado para elevar cada aspecto do seu treino, do primeiro ao último rep.
+    </p>
+  </div>
+
+  <div class="benefits-grid">
+    <div class="benefit-card reveal">
+      <div class="benefit-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M7 7V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2M7 17v2a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-2"/></svg>
+      </div>
+      <h3>Equipamentos de Última Geração</h3>
+      <p>Máquinas importadas das marcas mais respeitadas do setor, revisadas e mantidas regularmente para garantir máxima segurança e performance.</p>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="benefit-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 5v5l3 3"/></svg>
+      </div>
+      <h3>Ambiente Climatizado</h3>
+      <p>Sistema de climatização de alta eficiência em todos os ambientes para que nada atrapalhe a qualidade do seu treino o ano inteiro.</p>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="benefit-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <h3>Professores Certificados</h3>
+      <p>Equipe de educadores físicos formados e especializados, prontos para orientar e corrigir a execução dos seus movimentos.</p>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="benefit-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+      </div>
+      <h3>Treino Personalizado</h3>
+      <p>Planilhas de treino adaptadas ao seu biotipo, objetivo e nível de condicionamento. Do iniciante ao atleta avançado.</p>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="benefit-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      </div>
+      <h3>Treinos Funcionais e Cardio</h3>
+      <p>Área completa de cardio e funcional com equipamentos modernos para queima de gordura, resistência e mobilidade.</p>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="benefit-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <h3>Espaço Amplo e Organizado</h3>
+      <p>Mais de 800m² organizados por zona de treino, com vestiários completos, estacionamento e ambiente premium para sua evolução.</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PLANOS -->
+<section id="planos">
+  <div class="planos-inner">
+    <div class="planos-header">
+      <div class="section-label reveal">Planos e Valores</div>
+      <h2 class="section-title reveal" style="text-align:center;">Invista na melhor<br>versão de você.</h2>
+      <p class="section-subtitle reveal">Escolha o plano ideal para o seu objetivo. Quanto mais você se compromete, mais você economiza.</p>
+    </div>
+
+    <div class="planos-grid">
+      <div class="plano-card reveal">
+        <div class="plano-period">Plano Mensal</div>
+        <div class="plano-name">Mensal</div>
+        <div class="plano-price">
+          <span class="currency">R$</span>
+          <span class="amount">70</span>
+          <span class="period">/mês</span>
+        </div>
+        <div class="plano-divider"></div>
+        <ul class="plano-features">
+          <li>Acesso ilimitado às instalações</li>
+          <li>Avaliação física inicial</li>
+          <li>Planilha de treino básica</li>
+          <li>Vestiários e armários</li>
+          <li>Suporte da equipe</li>
+        </ul>
+        <a href="https://wa.me/5571993780763?text=Olá!%20Quero%20assinar%20o%20plano%20mensal!" target="_blank" class="btn-outline">Matricular Agora</a>
+      </div>
+
+      <div class="plano-card featured reveal">
+        <div class="featured-badge">⚡ Mais Vantajoso</div>
+        <div class="plano-period">Melhor Custo-Benefício</div>
+        <div class="plano-name">Trimestral</div>
+        <div class="plano-price">
+          <span class="currency">R$</span>
+          <span class="amount">195</span>
+          <span class="period">/trimestre</span>
+        </div>
+        <div class="plano-divider"></div>
+        <ul class="plano-features">
+          <li>Acesso ilimitado às instalações</li>
+          <li>Avaliação física completa</li>
+          <li>Planilha personalizada</li>
+          <li>Aula de boas-vindas gratuita</li>
+          <li>Vestiários e armários</li>
+          <li>Suporte prioritário</li>
+        </ul>
+        <a href="https://wa.me/5571993780763?text=Olá!%20Quero%20assinar%20o%20plano%20trimestral!" target="_blank" class="btn-primary">Matricular Agora</a>
+      </div>
+
+      <div class="plano-card reveal">
+        <div class="plano-period">Maior Economia</div>
+        <div class="plano-name">Semestral</div>
+        <div class="plano-price">
+          <span class="currency">R$</span>
+          <span class="amount">350</span>
+          <span class="period">/semestre</span>
+        </div>
+        <div class="plano-divider"></div>
+        <ul class="plano-features">
+          <li>Acesso ilimitado às instalações</li>
+          <li>Avaliação física periódica</li>
+          <li>Planilha + acompanhamento</li>
+          <li>2 aulas experimentais grátis</li>
+          <li>Vestiários e armários premium</li>
+          <li>Congelamento de plano</li>
+          <li>Suporte VIP</li>
+        </ul>
+        <a href="https://wa.me/5571993780763?text=Olá!%20Quero%20assinar%20o%20plano%20semestral!" target="_blank" class="btn-outline">Matricular Agora</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- TRANSFORMAÇÕES -->
+<section id="transformacoes">
+  <div class="transform-header">
+    <div>
+      <div class="section-label reveal-left">Resultados Reais</div>
+      <h2 class="section-title reveal-left">Histórias<br>que<br>inspiram.</h2>
+    </div>
+    <div class="reveal-right">
+      <p class="section-subtitle">
+        Nossas transformações não são coincidência. São resultado de disciplina, método e o suporte certo na hora certa.
+      </p>
+      <br>
+      <a href="https://wa.me/5571993780763" target="_blank" class="btn-primary" style="margin-top:1.2rem; display:inline-flex;">
+        Quero minha transformação
+      </a>
+    </div>
+  </div>
+
+  <div class="transform-slider">
+    <div class="transform-card reveal">
+      <div class="transform-visual" style="animation-delay:0s">
+        <div class="tv-grid"></div>
+        <div class="tv-glow" style="background:rgba(255,214,0,0.12);"></div>
+        <svg class="tv-icon" viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v6l4 2-4 2v6M18 2v6l-4 2 4 2v6"/></svg>
+        <div class="tv-label">MUSCULAÇÃO</div>
+        <div class="tv-lines">
+          <div class="tv-line" style="animation-delay:0s"></div>
+          <div class="tv-line" style="animation-delay:0.4s"></div>
+          <div class="tv-line" style="animation-delay:0.8s"></div>
+        </div>
+      </div>
+      <div class="transform-overlay"></div>
+      <div class="transform-info">
+        <div class="transform-result">-18kg em 5 meses</div>
+        <div class="transform-name">Rodrigo S. · Musculação</div>
+      </div>
+    </div>
+    <div class="transform-card reveal">
+      <div class="transform-visual" style="animation-delay:0.3s">
+        <div class="tv-grid"></div>
+        <div class="tv-glow" style="background:rgba(255,214,0,0.08);"></div>
+        <svg class="tv-icon" viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/></svg>
+        <div class="tv-label">HIPERTROFIA</div>
+        <div class="tv-lines">
+          <div class="tv-line" style="animation-delay:0s"></div>
+          <div class="tv-line" style="animation-delay:0.4s"></div>
+          <div class="tv-line" style="animation-delay:0.8s"></div>
+        </div>
+      </div>
+      <div class="transform-overlay"></div>
+      <div class="transform-info">
+        <div class="transform-result">+9kg massa magra</div>
+        <div class="transform-name">Tiago M. · Hipertrofia</div>
+      </div>
+    </div>
+    <div class="transform-card reveal">
+      <div class="transform-visual" style="animation-delay:0.6s">
+        <div class="tv-grid"></div>
+        <div class="tv-glow" style="background:rgba(255,214,0,0.10);"></div>
+        <svg class="tv-icon" viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        <div class="tv-label">FUNCIONAL</div>
+        <div class="tv-lines">
+          <div class="tv-line" style="animation-delay:0s"></div>
+          <div class="tv-line" style="animation-delay:0.4s"></div>
+          <div class="tv-line" style="animation-delay:0.8s"></div>
+        </div>
+      </div>
+      <div class="transform-overlay"></div>
+      <div class="transform-info">
+        <div class="transform-result">Definição total</div>
+        <div class="transform-name">Camila R. · Funcional</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="sobre-inner">
+    <div class="sobre-images reveal-left">
+      <div class="sobre-visual-main">
+        <canvas id="sobreCanvas"></canvas>
+        <div class="sv-content">
+          <div class="sv-badge">EST. 2012</div>
+          <div class="sv-big">FORUM<br><span>FITNESS</span></div>
+          <div class="sv-tagline">Força. Disciplina. Resultado.</div>
+        </div>
+      </div>
+      <div class="sobre-visual-small">
+        <div class="sv-small-inner">
+          <div class="sv-stat">
+            <div class="sv-stat-n">800<span>m²</span></div>
+            <div class="sv-stat-l">Área Total</div>
+          </div>
+          <div class="sv-divider"></div>
+          <div class="sv-stat">
+            <div class="sv-stat-n">15<span>+</span></div>
+            <div class="sv-stat-l">Professores</div>
+          </div>
+        </div>
+      </div>
+      <div class="sobre-tag">+12 anos de excelência</div>
+    </div>
+    <div class="sobre-content reveal-right">
+      <div class="section-label">Sobre a Academia</div>
+      <h2 class="section-title">Feita para<br>quem leva<br>a sério.</h2>
+      <p class="section-subtitle">
+        A Forum Fitness nasceu com um único propósito: oferecer um espaço onde resultados são a norma, não a exceção. Com estrutura premium, equipe especializada e cultura de disciplina, somos referência em Salvador para quem quer evoluir de verdade.
+      </p>
+      <p class="section-subtitle" style="margin-top:1rem;">
+        Cada detalhe da nossa academia foi pensado para maximizar seu desempenho — da temperatura ideal à disposição dos equipamentos, do som ambiente ao atendimento personalizado.
+      </p>
+
+      <div class="sobre-metrics">
+        <div class="metric-box">
+          <div class="metric-num">+<span>2.500</span></div>
+          <div class="metric-desc">Alunos ativos</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-num"><span>800</span>m²</div>
+          <div class="metric-desc">Área de treino</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-num"><span>15</span>+</div>
+          <div class="metric-desc">Profissionais</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-num"><span>98</span>%</div>
+          <div class="metric-desc">Satisfação</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <div class="depo-header">
+    <div class="section-label reveal">Depoimentos</div>
+    <h2 class="section-title reveal">O que nossos<br>alunos dizem.</h2>
+    <p class="section-subtitle reveal">Avaliações reais de pessoas que escolheram transformar sua vida na Forum Fitness.</p>
+  </div>
+
+  <div class="depo-grid">
+    <div class="depo-card reveal">
+      <div class="depo-stars">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <p class="depo-text">"Nunca achei que conseguiria me comprometer com uma academia, mas a Forum Fitness mudou tudo. Os professores são atenciosos, o ambiente é incrível e os resultados vieram rápido. Perdi 15kg em 4 meses!"</p>
+      <div class="depo-author">
+        <div class="depo-avatar"><div class="depo-avatar-initials">MA</div></div>
+        <div>
+          <div class="depo-name">Mariana Alves</div>
+          <div class="depo-meta">Aluna há 8 meses · Musculação</div>
+        </div>
+        <div class="depo-google">G</div>
+      </div>
+    </div>
+    <div class="depo-card reveal">
+      <div class="depo-stars">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <p class="depo-text">"A melhor academia de Salvador sem dúvida. Equipamentos sempre novos e em perfeito estado. A equipe é muito profissional e o ambiente é motivador. Recomendo para qualquer nível de treino."</p>
+      <div class="depo-author">
+        <div class="depo-avatar"><div class="depo-avatar-initials">RL</div></div>
+        <div>
+          <div class="depo-name">Rafael Lima</div>
+          <div class="depo-meta">Aluno há 2 anos · Hipertrofia</div>
+        </div>
+        <div class="depo-google">G</div>
+      </div>
+    </div>
+    <div class="depo-card reveal">
+      <div class="depo-stars">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <p class="depo-text">"Eu era completamente sedentária e comecei do zero na Forum. A professora montou um treino perfeito para mim e me acompanhou em cada etapa. Hoje treino 5x por semana e amo!"</p>
+      <div class="depo-author">
+        <div class="depo-avatar"><div class="depo-avatar-initials">FC</div></div>
+        <div>
+          <div class="depo-name">Fernanda Costa</div>
+          <div class="depo-meta">Aluna há 1 ano · Funcional</div>
+        </div>
+        <div class="depo-google">G</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- GALERIA -->
+<section id="galeria">
+  <div class="galeria-inner">
+    <div class="galeria-header">
+      <div>
+        <div class="section-label reveal">Nossa Estrutura</div>
+        <h2 class="section-title reveal">Veja por<br>dentro.</h2>
+      </div>
+      <p class="section-subtitle reveal" style="text-align:right; max-width:300px;">
+        Cada metro quadrado projetado para o seu melhor desempenho.
+      </p>
+    </div>
+
+    <div class="galeria-grid">
+      <div class="galeria-item large reveal">
+        <div class="gal-visual gv-main">
+          <div class="gv-grid-bg"></div>
+          <div class="gv-glow"></div>
+          <div class="gv-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="1" stroke-linecap="round"><path d="M6 2v6l4 2-4 2v6M18 2v6l-4 2 4 2v6"/></svg>
+          </div>
+          <div class="gv-label">MUSCULAÇÃO</div>
+          <div class="gv-sub">Zona de Pesos & Máquinas</div>
+          <div class="gv-bars"><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+      <div class="galeria-item reveal">
+        <div class="gal-visual">
+          <div class="gv-grid-bg"></div>
+          <div class="gv-icon-wrap" style="width:44px;height:44px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="1.2" stroke-linecap="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+          </div>
+          <div class="gv-label" style="font-size:1rem;">CARDIO</div>
+          <div class="gv-sub">Esteiras & Bikes</div>
+        </div>
+      </div>
+      <div class="galeria-item reveal">
+        <div class="gal-visual">
+          <div class="gv-grid-bg"></div>
+          <div class="gv-icon-wrap" style="width:44px;height:44px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="1.2" stroke-linecap="round"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <div class="gv-label" style="font-size:1rem;">FUNCIONAL</div>
+          <div class="gv-sub">Treino em Circuito</div>
+        </div>
+      </div>
+      <div class="galeria-item reveal">
+        <div class="gal-visual">
+          <div class="gv-grid-bg"></div>
+          <div class="gv-icon-wrap" style="width:44px;height:44px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="1.2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <div class="gv-label" style="font-size:1rem;">BEM-ESTAR</div>
+          <div class="gv-sub">Vestiários Premium</div>
+        </div>
+      </div>
+      <div class="galeria-item reveal">
+        <div class="gal-visual">
+          <div class="gv-grid-bg"></div>
+          <div class="gv-icon-wrap" style="width:44px;height:44px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="1.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="gv-label" style="font-size:1rem;">EQUIPE</div>
+          <div class="gv-sub">Professores Certificados</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta-final">
+  <div class="cta-bg"></div>
+  <div class="cta-bg-overlay"></div>
+  <div class="cta-inner">
+    <div class="section-label reveal">Comece Hoje</div>
+    <div class="cta-red-line reveal"></div>
+    <h2 class="cta-title reveal">
+      O melhor projeto<br>
+      da sua vida<br>
+      <span style="color:var(--yellow);">começa agora.</span>
+    </h2>
+    <p class="cta-sub reveal">
+      Não espere a segunda-feira perfeita. Não espere o momento ideal.<br>
+      O único momento que existe é este.
+    </p>
+    <div class="cta-buttons reveal">
+      <a href="https://wa.me/5571993780763?text=Olá!%20Quero%20me%20matricular%20na%20Forum%20Fitness!" target="_blank" class="btn-primary" style="font-size:1.05rem; padding:1rem 2.4rem;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.119 1.528 5.845L.057 23.887a.749.749 0 001.01.891l5.943-2.008A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.6a9.597 9.597 0 01-4.905-1.348l-.351-.208-3.632 1.228 1.14-3.509-.229-.36A9.57 9.57 0 012.4 12C2.4 6.698 6.698 2.4 12 2.4S21.6 6.698 21.6 12 17.302 21.6 12 21.6z"/></svg>
+        Entrar em Contato
+      </a>
+      <a href="#planos" class="btn-outline" style="font-size:1.05rem; padding:0.97rem 2.4rem;">
+        Ver Planos
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">FORUM<span>.</span>FITNESS</a>
+        <p>Academia premium em Salvador, Bahia. Há mais de 12 anos transformando corpos e mentes com estrutura de alto nível, profissionais certificados e uma cultura de resultados.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" title="Instagram">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+          </a>
+          <a href="https://wa.me/5571993780763" target="_blank" class="social-btn" title="WhatsApp">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.119 1.528 5.845L.057 23.887a.749.749 0 001.01.891l5.943-2.008A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.6a9.597 9.597 0 01-4.905-1.348l-.351-.208-3.632 1.228 1.14-3.509-.229-.36A9.57 9.57 0 012.4 12C2.4 6.698 6.698 2.4 12 2.4S21.6 6.698 21.6 12 17.302 21.6 12 21.6z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#beneficios">Estrutura</a></li>
+          <li><a href="#planos">Planos</a></li>
+          <li><a href="#transformacoes">Transformações</a></li>
+          <li><a href="#sobre">Sobre Nós</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Horários</h4>
+        <div class="horario-grid">
+          <div class="horario-item">
+            05h–23h
+            <span>Seg – Sex</span>
+          </div>
+          <div class="horario-item">
+            07h–20h
+            <span>Sábado</span>
+          </div>
+          <div class="horario-item">
+            08h–14h
+            <span>Domingo</span>
+          </div>
+          <div class="horario-item">
+            Fechado
+            <span>Feriados*</span>
+          </div>
+        </div>
+        <p style="font-size:0.72rem;color:#444;margin-top:0.8rem;">*Consulte o calendário de feriados</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <address>
+          <strong>Academia Forum Fitness</strong>
+          R. Ferreira Santos, 126 · Federação<br>
+          Salvador – BA, 40230-040<br>
+          <a href="https://wa.me/5571993780763" target="_blank">
+            <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24" style="vertical-align:middle; margin-right:4px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.119 1.528 5.845L.057 23.887a.749.749 0 001.01.891l5.943-2.008A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.6a9.597 9.597 0 01-4.905-1.348l-.351-.208-3.632 1.228 1.14-3.509-.229-.36A9.57 9.57 0 012.4 12C2.4 6.698 6.698 2.4 12 2.4S21.6 6.698 21.6 12 17.302 21.6 12 21.6z"/></svg>
+            (71) 93780-0763
+          </a>
+          <a href="mailto:contato@forumfitness.com.br">contato@forumfitness.com.br</a>
+        </address>
+      </div>
+    </div>
+
+    <div class="map-wrapper">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.1!2d-38.5197!3d-12.9894!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7160fc5e0e0e0e0f%3A0x1!2sR.+Ferreira+Santos%2C+126+-+Federa%C3%A7%C3%A3o%2C+Salvador+-+BA%2C+40230-040!5e0!3m2!1spt-BR!2sbr!4v1700000000001!5m2!1spt-BR!2sbr"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Localização Academia Forum Fitness"
+      ></iframe>
+      <div class="map-overlay-txt">
+        <div class="map-dot"></div>
+        Academia Forum Fitness · Federação, Salvador – BA
+      </div>
+    </div>
+
+    <div style="height:2rem;"></div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>Forum Fitness</span>. Todos os direitos reservados.</p>
+      <p><span>Desenvolvido com excelência em Salvador, BA.</span></p>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<div id="wpp-float">
+  <div class="wpp-tooltip">Falar no WhatsApp</div>
+  <a href="https://wa.me/5571993780763?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20Forum%20Fitness!" target="_blank" class="wpp-btn" title="WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.119 1.528 5.845L.057 23.887a.749.749 0 001.01.891l5.943-2.008A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.6a9.597 9.597 0 01-4.905-1.348l-.351-.208-3.632 1.228 1.14-3.509-.229-.36A9.57 9.57 0 012.4 12C2.4 6.698 6.698 2.4 12 2.4S21.6 6.698 21.6 12 17.302 21.6 12 21.6z"/></svg>
+  </a>
+</div>
+
+<script>
+  // NAVBAR SCROLL
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // MOBILE MENU
+  function toggleMenu() {
+    document.getElementById('hamburger').classList.toggle('open');
+    document.getElementById('mobileMenu').classList.toggle('open');
+    document.body.style.overflow = document.getElementById('mobileMenu').classList.contains('open') ? 'hidden' : '';
+  }
+
+  // SCROLL REVEAL
+  const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, (entry.target.dataset.delay || 0) * 1);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  reveals.forEach((el, i) => {
+    // Stagger siblings
+    const parent = el.parentElement;
+    const siblings = [...parent.children].filter(c => c.classList.contains('reveal') || c.classList.contains('reveal-left') || c.classList.contains('reveal-right'));
+    const idx = siblings.indexOf(el);
+    el.style.transitionDelay = `${idx * 0.08}s`;
+    observer.observe(el);
+  });
+
+  // SMOOTH ANCHOR
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // COUNTER ANIMATION
+  function animateCounter(el, target, suffix = '') {
+    const duration = 1800;
+    const start = performance.now();
+    const update = (time) => {
+      const progress = Math.min((time - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(ease * target).toLocaleString('pt-BR') + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+    };
+    requestAnimationFrame(update);
+  }
+
+  const counters = document.querySelectorAll('.stat-num, .metric-num');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        // handled visually, counters are static here
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterObserver.observe(c));
+</script>
+
+<script>
+// ─── HERO CANVAS: particles + geometric lines ───
+(function() {
+  const canvas = document.getElementById('heroCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [], lines = [];
+  const YELLOW = 'rgba(255,214,0,';
+  
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * W;
+      this.y = Math.random() * H;
+      this.r = Math.random() * 1.5 + 0.3;
+      this.vx = (Math.random() - 0.5) * 0.3;
+      this.vy = (Math.random() - 0.5) * 0.3;
+      this.alpha = Math.random() * 0.4 + 0.05;
+      this.life = Math.random() * 200 + 100;
+      this.age = 0;
+    }
+    update() {
+      this.x += this.vx; this.y += this.vy; this.age++;
+      if (this.age > this.life || this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+    }
+    draw() {
+      const fade = this.age < 30 ? this.age/30 : this.age > this.life-30 ? (this.life-this.age)/30 : 1;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI*2);
+      ctx.fillStyle = YELLOW + (this.alpha * fade) + ')';
+      ctx.fill();
+    }
+  }
+
+  function init() {
+    resize();
+    particles = Array.from({length: 120}, () => new Particle());
+  }
+
+  function drawConnections() {
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i+1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const d = Math.sqrt(dx*dx + dy*dy);
+        if (d < 100) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = YELLOW + (0.06 * (1 - d/100)) + ')';
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  // Geometric shapes
+  let angle = 0;
+  function drawGeo() {
+    angle += 0.002;
+    const cx = W * 0.72, cy = H * 0.42, r1 = Math.min(W,H) * 0.28;
+    // Rotating hexagon outline
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = angle + (i * Math.PI * 2 / 6);
+      const x = cx + Math.cos(a) * r1;
+      const y = cy + Math.sin(a) * r1;
+      i === 0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = YELLOW + '0.06)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Inner hexagon counter-rotating
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = -angle * 1.5 + (i * Math.PI * 2 / 6);
+      const x = cx + Math.cos(a) * r1 * 0.55;
+      const y = cy + Math.sin(a) * r1 * 0.55;
+      i === 0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = YELLOW + '0.1)';
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+
+    // Center glow dot
+    const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r1 * 0.4);
+    grad.addColorStop(0, YELLOW + '0.07)');
+    grad.addColorStop(1, 'transparent');
+    ctx.beginPath();
+    ctx.arc(cx, cy, r1 * 0.4, 0, Math.PI*2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    drawGeo();
+    drawConnections();
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener('resize', () => { resize(); particles.forEach(p => p.reset()); });
+  init();
+  loop();
+})();
+
+// ─── SOBRE CANVAS: animated radar/circle ───
+(function() {
+  const canvas = document.getElementById('sobreCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, t = 0;
+  const Y = 'rgba(255,214,0,';
+
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+
+  function draw() {
+    ctx.clearRect(0,0,W,H);
+    t += 0.008;
+    const cx = W/2, cy = H/2, maxR = Math.min(W,H) * 0.45;
+
+    // Concentric circles
+    for (let i = 1; i <= 4; i++) {
+      const r = maxR * (i/4);
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI*2);
+      ctx.strokeStyle = Y + (0.04 + i*0.01) + ')';
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+    }
+
+    // Cross lines
+    ctx.strokeStyle = Y + '0.05)';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath(); ctx.moveTo(cx-maxR, cy); ctx.lineTo(cx+maxR, cy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, cy-maxR); ctx.lineTo(cx, cy+maxR); ctx.stroke();
+
+    // Rotating sweep
+    const sweepAngle = t % (Math.PI*2);
+    const grad = ctx.createConicalGradient ? null : null;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(sweepAngle);
+    const g = ctx.createLinearGradient(0, 0, maxR, 0);
+    g.addColorStop(0, Y + '0.0)');
+    g.addColorStop(0.6, Y + '0.08)');
+    g.addColorStop(1, Y + '0.18)');
+    ctx.beginPath();
+    ctx.moveTo(0,0);
+    ctx.arc(0,0, maxR, -0.5, 0.5);
+    ctx.closePath();
+    ctx.fillStyle = g;
+    ctx.fill();
+    ctx.restore();
+
+    // Blip dots
+    const blips = [
+      {a: 0.8, r: 0.6}, {a: 2.1, r: 0.4}, {a: 3.7, r: 0.75}, {a: 5.0, r: 0.5}
+    ];
+    blips.forEach(b => {
+      const diff = ((sweepAngle - b.a) % (Math.PI*2) + Math.PI*2) % (Math.PI*2);
+      const fade = diff < 2 ? Math.max(0, 1 - diff/2) : 0;
+      if (fade > 0) {
+        const bx = cx + Math.cos(b.a) * maxR * b.r;
+        const by = cy + Math.sin(b.a) * maxR * b.r;
+        ctx.beginPath();
+        ctx.arc(bx, by, 3, 0, Math.PI*2);
+        ctx.fillStyle = Y + fade + ')';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(bx, by, 8, 0, Math.PI*2);
+        ctx.fillStyle = Y + (fade * 0.2) + ')';
+        ctx.fill();
+      }
+    });
+
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  draw();
+})();
+</script>
+
+</body>
+</html>
